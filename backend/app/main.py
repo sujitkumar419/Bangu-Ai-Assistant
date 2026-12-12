@@ -1,26 +1,21 @@
-﻿import psutil, platform
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-import app.database
+from app.database import init_db
 from app.routes import auth, assistant, analytics
-import os
+from app.services.os_executor import get_system_telemetry
 
-app = FastAPI(title="Bangu AI Autonomous Engine")
+app = FastAPI(title="Bangu AI Backend")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-os.makedirs("static/audio", exist_ok=True)
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
 @app.on_event("startup")
-def on_startup():
+def startup_event():
     init_db()
 
 app.include_router(auth.router)
@@ -33,14 +28,4 @@ def root():
 
 @app.get("/api/system/status")
 def system_status():
-    mem = psutil.virtual_memory()
-    bat = psutil.sensors_battery()
-    return {
-        "os": platform.system(),
-        "cpu_percent": psutil.cpu_percent(interval=0.2),
-        "ram_percent": mem.percent,
-        "ram_used_gb": round(mem.used / (1024**3), 1),
-        "ram_total_gb": round(mem.total / (1024**3), 1),
-        "battery_percent": round(bat.percent) if bat else 100
-    }
-
+    return get_system_telemetry()
