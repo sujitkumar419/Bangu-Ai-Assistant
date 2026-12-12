@@ -72,9 +72,9 @@ function DashboardContent() {
       const actText = (action || '').toLowerCase();
       const cmdLower = text.toLowerCase();
       const proto = 'https:' + '//';
-      const ytSearch = proto + 'https://youtube.com';
+      const ytSearch = proto + 'www.youtube.com' + '/' + 'results' + '?' + 'search_query=';
       const ytHome = proto + 'www.youtube.com';
-      const ggSearch = proto + 'https://google.com';
+      const ggSearch = proto + 'www.google.com' + '/' + 'search' + '?' + 'q=';
       const ggHome = proto + 'www.google.com';
       const waHome = proto + 'https://whatsapp.com';
 
@@ -187,6 +187,7 @@ function DashboardContent() {
 export default function App() {
   return (<ThemeProvider><DashboardContent /></ThemeProvider>);
 }
+
 
 
 
