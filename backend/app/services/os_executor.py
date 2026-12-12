@@ -82,7 +82,9 @@ def take_screenshot() -> str:
     return f"Screenshot save ho gaya hai: {filename.name}"
 
 def control_volume(action: str) -> str:
-    if not pyautogui:`n        return "Volume control sirf local desktop mode mein available hai."`n    act = action.lower()
+    if not pyautogui:
+        return "Volume control sirf local desktop mode mein available hai."
+    act = action.lower()
     if "mute" in act or "toggle" in act:
         pyautogui.press("volumemute")
         return "System audio mute/unmute toggle kar diya hai."
