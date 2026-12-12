@@ -56,10 +56,10 @@ function DashboardContent() {
   const handleSendMessage = async (text) => {
           const actText = (res.data.action_taken || '').toLowerCase();
       const cmdLower = text.toLowerCase();
-      const ytSearch = 'https://' + 'https://www.youtube.com/results?search_query=';
-      const ytHome = 'https://' + 'https://www.youtube.com/results?search_query=';
-      const ggSearch = 'https://' + 'https://www.google.com/search?q=';
-      const ggHome = 'https://' + 'https://www.google.com/search?q=';
+      const ytSearch = 'https://' + 'https://youtube.com';
+      const ytHome = 'https://' + 'www.youtube.com';
+      const ggSearch = 'https://' + 'https://google.com';
+      const ggHome = 'https://' + 'www.google.com';
       const waHome = 'https://' + 'https://whatsapp.com';
       if (actText.includes('youtube') || cmdLower.includes('youtube') || cmdLower.includes('bajao') || cmdLower.includes('song')) {
         const q = text.replace(/youtube|par|open|karo|search|bajao|play|ke|songs?/gi, '').trim();
@@ -198,6 +198,7 @@ function DashboardContent() {
 export default function App() {
   return (<ThemeProvider><DashboardContent /></ThemeProvider>);
 }
+
 
 
 
