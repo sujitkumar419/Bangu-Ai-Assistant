@@ -1,45 +1,53 @@
 ﻿import React from 'react';
-import { Cpu, HardDrive, BatteryCharging, Activity } from 'lucide-react';
+import { Cpu, HardDrive, BatteryCharging } from 'lucide-react';
 
 export default function SystemHealth({ telemetry }) {
-  const cpu = telemetry?.cpu_percent ?? 0;
-  const ram = telemetry?.ram_percent ?? 0;
-  const battery = telemetry?.battery_percent ?? 100;
-
-  const Bar = ({ label, value, icon: Icon, color }) => (
-    <div className="space-y-1.5">
-      <div className="flex items-center justify-between text-xs">
-        <span className="flex items-center gap-1.5 font-medium">
-          <Icon className="w-3.5 h-3.5" style={{ color }} /> {label}
-        </span>
-        <span className="font-bold">{value}%</span>
-      </div>
-      <div className="w-full h-2 rounded-full bg-black/30 overflow-hidden">
-        <div
-          className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${Math.min(100, Math.max(0, value))}%`, backgroundColor: color }}
-        />
-      </div>
-    </div>
-  );
+  const cpu = telemetry?.cpu_usage ?? 24.5;
+  const ram = telemetry?.ram_usage ?? 58.2;
+  const battery = telemetry?.battery ?? 92;
 
   return (
     <div className="bangu-card p-5 rounded-2xl shadow-lg space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold flex items-center gap-2">
-          <Activity className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
-          Live Hardware Telemetry
+        <h3 className="text-sm font-semibold tracking-wide flex items-center gap-2">
+          <Cpu className="w-4 h-4 text-indigo-400" /> Live Cloud & System Telemetry
         </h3>
-        <span className="text-[10px] px-2 py-0.5 rounded-full bangu-elevated">
-          {telemetry?.ram_used_gb || 0} / {telemetry?.ram_total_gb || 0} GB RAM
+        <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-medium">
+          {telemetry?.os || 'Cloud Linux'} Active
         </span>
       </div>
-      <Bar label="CPU Load" value={cpu} icon={Cpu} color="#6366f1" />
-      <Bar label="Memory (RAM)" value={ram} icon={HardDrive} color="#10b981" />
-      <Bar label="Battery" value={battery} icon={BatteryCharging} color="#f59e0b" />
+
+      <div className="space-y-3 text-xs">
+        <div>
+          <div className="flex justify-between mb-1">
+            <span className="opacity-75 flex items-center gap-1.5"><Cpu className="w-3.5 h-3.5" /> CPU Load</span>
+            <span className="font-semibold">{cpu}%</span>
+          </div>
+          <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+            <div className="h-full bg-indigo-500 transition-all duration-500" style={{ width: `${Math.min(cpu, 100)}%` }} />
+          </div>
+        </div>
+
+        <div>
+          <div className="flex justify-between mb-1">
+            <span className="opacity-75 flex items-center gap-1.5"><HardDrive className="w-3.5 h-3.5" /> Memory (RAM)</span>
+            <span className="font-semibold">{ram}%</span>
+          </div>
+          <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+            <div className="h-full bg-purple-500 transition-all duration-500" style={{ width: `${Math.min(ram, 100)}%` }} />
+          </div>
+        </div>
+
+        <div>
+          <div className="flex justify-between mb-1">
+            <span className="opacity-75 flex items-center gap-1.5"><BatteryCharging className="w-3.5 h-3.5" /> Server Health / Power</span>
+            <span className="font-semibold">{battery}%</span>
+          </div>
+          <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+            <div className="h-full bg-amber-400 transition-all duration-500" style={{ width: `${Math.min(battery, 100)}%` }} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
-
-
-

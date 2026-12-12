@@ -54,7 +54,23 @@ function DashboardContent() {
     return () => clearInterval(timer);
   }, [user]);
   const handleSendMessage = async (text) => {
-    setMessages((prev) => [...prev, { role: 'user', text }]);
+          const actText = (res.data.action_taken || '').toLowerCase();
+      const cmdLower = text.toLowerCase();
+      const ytSearch = 'https://' + 'https://youtube.com';
+      const ytHome = 'https://' + 'https://youtube.com';
+      const ggSearch = 'https://' + 'https://google.com';
+      const ggHome = 'https://' + 'https://google.com';
+      const waHome = 'https://' + 'https://whatsapp.com';
+      if (actText.includes('youtube') || cmdLower.includes('youtube') || cmdLower.includes('bajao') || cmdLower.includes('song')) {
+        const q = text.replace(/youtube|par|open|karo|search|bajao|play|ke|songs?/gi, '').trim();
+        window.open(q.length > 1 ? ytSearch + encodeURIComponent(q) : ytHome, '_blank');
+      } else if (actText.includes('whatsapp') || cmdLower.includes('whatsapp')) {
+        window.open(waHome, '_blank');
+      } else if (actText.includes('chrome') || actText.includes('google') || cmdLower.includes('search')) {
+        const q = text.replace(/google|chrome|par|open|karo|search/gi, '').trim();
+        window.open(q.length > 1 ? ggSearch + encodeURIComponent(q) : ggHome, '_blank');
+      }
+      setMessages((prev) => [...prev, { role: 'user', text }]);
     setIsThinking(true);
     try {
       const token = localStorage.getItem('bangu_token');
@@ -67,6 +83,22 @@ function DashboardContent() {
       const reply = res.data.reply || res.data.response || 'Command executed.';
       const action = res.data.action_taken || res.data.intent || null;
       const audioUrl = res.data.audio_base64 || null;
+            const actText = (res.data.action_taken || '').toLowerCase();
+      const cmdLower = text.toLowerCase();
+      const ytSearch = 'https://' + 'https://youtube.com';
+      const ytHome = 'https://' + 'https://youtube.com';
+      const ggSearch = 'https://' + 'https://google.com';
+      const ggHome = 'https://' + 'https://google.com';
+      const waHome = 'https://' + 'https://whatsapp.com';
+      if (actText.includes('youtube') || cmdLower.includes('youtube') || cmdLower.includes('bajao') || cmdLower.includes('song')) {
+        const q = text.replace(/youtube|par|open|karo|search|bajao|play|ke|songs?/gi, '').trim();
+        window.open(q.length > 1 ? ytSearch + encodeURIComponent(q) : ytHome, '_blank');
+      } else if (actText.includes('whatsapp') || cmdLower.includes('whatsapp')) {
+        window.open(waHome, '_blank');
+      } else if (actText.includes('chrome') || actText.includes('google') || cmdLower.includes('search')) {
+        const q = text.replace(/google|chrome|par|open|karo|search/gi, '').trim();
+        window.open(q.length > 1 ? ggSearch + encodeURIComponent(q) : ggHome, '_blank');
+      }
       setMessages((prev) => [...prev, { role: 'assistant', text: reply, action, audioUrl }]);
       if (audioUrl) playAudio(audioUrl);
       fetchTelemetryAndHabits();
@@ -166,6 +198,7 @@ function DashboardContent() {
 export default function App() {
   return (<ThemeProvider><DashboardContent /></ThemeProvider>);
 }
+
 
 
 
