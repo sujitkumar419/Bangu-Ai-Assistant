@@ -73,7 +73,7 @@ function DashboardContent() {
       setMessages((prev) => [...prev, { role: 'assistant', text: reply, action, audioUrl }]);
       if (audioUrl) playAudio(audioUrl);
       fetchTelemetryAndHabits();
-    } catch (err) {
+      } catch (err) {
       setMessages((prev) => [
         ...prev,
         { role: 'assistant', text: 'Backend se connection nahi ho paya. Check karein ki port 8000 chal raha hai.' }
@@ -169,6 +169,7 @@ function DashboardContent() {
 export default function App() {
   return (<ThemeProvider><DashboardContent /></ThemeProvider>);
 }
+
 
 
 
