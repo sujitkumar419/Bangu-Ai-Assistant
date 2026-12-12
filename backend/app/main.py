@@ -1,4 +1,4 @@
-import psutil, platform
+﻿import psutil, platform
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -21,7 +21,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 @app.on_event("startup")
 def on_startup():
-    pass
+    init_db()
 
 app.include_router(auth.router)
 app.include_router(assistant.router)
@@ -43,3 +43,4 @@ def system_status():
         "ram_total_gb": round(mem.total / (1024**3), 1),
         "battery_percent": round(bat.percent) if bat else 100
     }
+
