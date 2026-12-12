@@ -19,7 +19,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
     try {
       const endpoint = isSignup ? '/api/auth/signup' : '/api/auth/login';
       const payload = isSignup ? { username, email, password } : { email, password };
-      const res = await axios.post(`${import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"}${endpoint}`, payload);
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || "https://bangu-ai-assistant.onrender.com"}${endpoint}`, payload);
       localStorage.setItem('bangu_token', res.data.access_token);
       localStorage.setItem('bangu_user', JSON.stringify(res.data.user));
       onAuthSuccess(res.data.user);
@@ -86,4 +86,5 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
     </div>
   );
 }
+
 

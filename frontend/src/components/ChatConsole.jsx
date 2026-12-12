@@ -83,3 +83,4 @@ export default function ChatConsole({ messages, onSendMessage, isThinking, onRep
   );
 }
 
+
