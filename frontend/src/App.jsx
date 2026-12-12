@@ -54,13 +54,30 @@ function DashboardContent() {
     return () => clearInterval(timer);
   }, [user]);
   const handleSendMessage = async (text) => {
-          const actText = (res.data.action_taken || '').toLowerCase();
+    if (!text.trim()) return;
+    setMessages((prev) => [...prev, { role: 'user', text }]);
+    setIsThinking(true);
+    try {
+      const token = localStorage.getItem('bangu_token');
+      const res = await axios.post(`${API_BASE}/api/assistant/command`, {
+        command: text,
+        voice_id: voice
+      }, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
+      const reply = res.data.reply || res.data.response || 'Command executed.';
+      const action = res.data.action_taken || res.data.intent || null;
+      const audioUrl = res.data.audio_base64 || null;
+
+      const actText = (action || '').toLowerCase();
       const cmdLower = text.toLowerCase();
-      const ytSearch = 'https:' + '//' + 'www.youtube.com' + '/' + 'results' + '?' + 'search_query=';
-      const ytHome = 'https:' + '//' + 'www.youtube.com';
-      const ggSearch = 'https:' + '//' + 'www.google.com' + '/' + 'search' + '?' + 'q=';
-      const ggHome = 'https:' + '//' + 'www.google.com';
-      const waHome = 'https:' + '//' + 'https://whatsapp.com';
+      const proto = 'https:' + '//';
+      const ytSearch = proto + 'https://youtube.com';
+      const ytHome = proto + 'www.youtube.com';
+      const ggSearch = proto + 'https://google.com';
+      const ggHome = proto + 'www.google.com';
+      const waHome = proto + 'https://whatsapp.com';
+
       if (actText.includes('youtube') || cmdLower.includes('youtube') || cmdLower.includes('bajao') || cmdLower.includes('song')) {
         const q = text.replace(/youtube|par|open|karo|search|bajao|play|ke|songs?/gi, '').trim();
         window.open(q.length > 1 ? ytSearch + encodeURIComponent(q) : ytHome, '_blank');
@@ -70,13 +87,14 @@ function DashboardContent() {
         const q = text.replace(/google|chrome|par|open|karo|search/gi, '').trim();
         window.open(q.length > 1 ? ggSearch + encodeURIComponent(q) : ggHome, '_blank');
       }
+
       setMessages((prev) => [...prev, { role: 'assistant', text: reply, action, audioUrl }]);
       if (audioUrl) playAudio(audioUrl);
       fetchTelemetryAndHabits();
-      } catch (err) {
+    } catch (err) {
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', text: 'Backend se connection nahi ho paya. Check karein ki port 8000 chal raha hai.' }
+        { role: 'assistant', text: 'Backend se connection nahi ho paya. Kripya thodi der baad try karein.' }
       ]);
     } finally {
       setIsThinking(false);
@@ -169,6 +187,7 @@ function DashboardContent() {
 export default function App() {
   return (<ThemeProvider><DashboardContent /></ThemeProvider>);
 }
+
 
 
 
