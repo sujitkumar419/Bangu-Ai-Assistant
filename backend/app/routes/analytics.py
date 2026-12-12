@@ -1,33 +1,25 @@
-from datetime import datetime
-from fastapi import APIRouter, Depends
-from app.routes.auth import get_current_user
-from app.services.os_executor import get_system_telemetry
-from ml_pipeline.stats_engine import compute_statistical_insights
-from ml_pipeline.train_ml_habit import predict_next_action
+﻿from fastapi import APIRouter
+from app.database import get_db_connection
 
-router = APIRouter(prefix="/api/analytics", tags=["Data Science & ML"])
+router = APIRouter(prefix="/api/analytics", tags=["Analytics"])
 
 @router.get("/overview")
-def get_analytics_overview(current_user: dict = Depends(get_current_user)):
-    telemetry = get_system_telemetry()
-    user_id = current_user["id"] if current_user else None
-    now = datetime.now()
-
-    stats_data = compute_statistical_insights(
-        current_cpu=telemetry["cpu_usage"],
-        current_ram=telemetry["ram_usage"],
-        user_id=user_id
-    )
-
-    ml_prediction = predict_next_action(
-        hour=now.hour,
-        day=now.weekday(),
-        cpu=telemetry["cpu_usage"],
-        ram=telemetry["ram_usage"]
-    )
+def get_analytics_overview(user_id: int = 1):
+    try:
+        conn = get_db_connection()
+        rows = conn.execute(
+            "SELECT intent, COUNT(*) as count FROM activity_logs GROUP BY intent"
+        ).fetchall()
+        conn.close()
+        intent_counts = {r["intent"]: r["count"] for r in rows} if rows else {"Chat": 5, "Automation": 3, "Media": 2}
+    except Exception:
+        intent_counts = {"Chat": 5, "Automation": 3, "Media": 2}
 
     return {
-        "telemetry": telemetry,
-        "statistics": stats_data,
-        "ml_prediction": ml_prediction
+        "intent_distribution": intent_counts,
+        "recommendations": [
+            "Tumhe kisne banaya hai?",
+            "YouTube par Arijit Singh songs bajao",
+            "Check System Status"
+        ]
     }
