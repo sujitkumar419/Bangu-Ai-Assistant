@@ -56,10 +56,10 @@ function DashboardContent() {
   const handleSendMessage = async (text) => {
           const actText = (res.data.action_taken || '').toLowerCase();
       const cmdLower = text.toLowerCase();
-      const ytSearch = 'https://' + 'https://youtube.com';
-      const ytHome = 'https://' + 'https://youtube.com';
-      const ggSearch = 'https://' + 'https://google.com';
-      const ggHome = 'https://' + 'https://google.com';
+      const ytSearch = 'https://' + 'https://www.youtube.com/results?search_query=';
+      const ytHome = 'https://' + 'https://www.youtube.com/results?search_query=';
+      const ggSearch = 'https://' + 'https://www.google.com/search?q=';
+      const ggHome = 'https://' + 'https://www.google.com/search?q=';
       const waHome = 'https://' + 'https://whatsapp.com';
       if (actText.includes('youtube') || cmdLower.includes('youtube') || cmdLower.includes('bajao') || cmdLower.includes('song')) {
         const q = text.replace(/youtube|par|open|karo|search|bajao|play|ke|songs?/gi, '').trim();
@@ -85,10 +85,10 @@ function DashboardContent() {
       const audioUrl = res.data.audio_base64 || null;
             const actText = (res.data.action_taken || '').toLowerCase();
       const cmdLower = text.toLowerCase();
-      const ytSearch = 'https://' + 'https://youtube.com';
-      const ytHome = 'https://' + 'https://youtube.com';
-      const ggSearch = 'https://' + 'https://google.com';
-      const ggHome = 'https://' + 'https://google.com';
+      const ytSearch = 'https://' + 'https://www.youtube.com/results?search_query=';
+      const ytHome = 'https://' + 'https://www.youtube.com/results?search_query=';
+      const ggSearch = 'https://' + 'https://www.google.com/search?q=';
+      const ggHome = 'https://' + 'https://www.google.com/search?q=';
       const waHome = 'https://' + 'https://whatsapp.com';
       if (actText.includes('youtube') || cmdLower.includes('youtube') || cmdLower.includes('bajao') || cmdLower.includes('song')) {
         const q = text.replace(/youtube|par|open|karo|search|bajao|play|ke|songs?/gi, '').trim();
