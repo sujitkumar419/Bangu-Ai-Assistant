@@ -18,3 +18,5 @@ pyautogui
 pywhatkit
 google-genai
 python-dotenv
+
+email-validator
