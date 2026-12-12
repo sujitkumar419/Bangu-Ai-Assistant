@@ -8,7 +8,7 @@ import SystemHealth from './components/SystemHealth';
 import ChatConsole from './components/ChatConsole';
 import { Zap, Brain } from 'lucide-react';
 
-const API_BASE = 'https://onrender.com';
+const API_BASE = 'https://' + 'bangu-ai-assistant.' + 'onrender.com';
 
 function DashboardContent() {
   const { voice } = useTheme();
@@ -166,6 +166,7 @@ function DashboardContent() {
 export default function App() {
   return (<ThemeProvider><DashboardContent /></ThemeProvider>);
 }
+
 
 
 
